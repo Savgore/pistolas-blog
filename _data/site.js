@@ -4,7 +4,6 @@ module.exports = {
     url: "https://pistolas.co.uk",
     author: {
         name: "Savva Pistolas",
-        email: "savva@pistolas.co.uk",
         twitter: "@savvapistolas",
     },
     // Fixed navigation, not topics

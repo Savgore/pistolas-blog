@@ -379,7 +379,7 @@
   if (cform && csent && window.fetch) {
     const status = cform.querySelector('.status');
     const submit = cform.querySelector('button[type="submit"]');
-    const FALLBACK = 'That did not send. Try again, or write to savva@pistolas.co.uk.';
+    const FALLBACK = 'That did not send. Try again.';
 
     const clearErrors = () => {
       cform.querySelectorAll('.err').forEach(el => {
