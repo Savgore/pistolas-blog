@@ -1,0 +1,235 @@
+<h1><a href="http://pistolas.co.uk">pistolas.co.uk</a></h1>
+<p>Personal site of Savva Pistolas. Eleventy v3 + Nunjucks, no bundler, no framework,
+no third-party requests. Deploys from <code>main</code> via GitHub Actions to the <code>gh-pages</code>
+branch, which GitHub Pages serves at <a href="http://pistolas.co.uk">pistolas.co.uk</a>.</p>
+<p>Read this before changing anything. The rules below were arrived at deliberately
+and several of them were arrived at by getting them wrong first.</p>
+<hr>
+<h2>1. The direction</h2>
+<p>Refined Web 1: the <strong>document web</strong> of early academic and technical publishing:
+CERN, RFCs, IBM manuals, Tufte handouts. Not the Geocities strand. Nostalgia is
+not the point; the point is that this way of making pages was never fashionable,
+so it cannot go out of fashion.</p>
+<p>The failure mode to avoid at both ends:</p>
+<ul>
+<li><strong>Over-designed</strong> reads as machine-generated. Editorial serif + sage green +
+uppercase letterspaced labels + hairline-everything is the house style of
+generated design. The site used to look like that.</li>
+<li><strong>Under-designed</strong> reads as unfinished. Whitespace is not composition.</li>
+</ul>
+<p>Structure should be drawn, not implied. Visible rules, real border-weight
+hierarchy, one grid honoured absolutely.</p>
+<hr>
+<h2>2. Copy, the rule that matters most</h2>
+<p><strong>Never write, alter, edit, paraphrase, reword or trim Savva’s copy. Not in
+posts, not on pages, not in the hero, not anywhere.</strong></p>
+<p>If a page needs words that do not exist yet, <strong>ask for them</strong>. Do not draft
+something as a placeholder, do not “improve” a sentence, do not fix what looks
+like a typo. This has been broken twice and both times it was the wrong call.</p>
+<p>You may write:</p>
+<ul>
+<li>Field labels and controls: Name, Email, Message, Send, Search, Contents.</li>
+<li>Technical strings nobody reads as prose: <code>Sending</code>, <code>Not sent.</code></li>
+<li>Code comments and commit messages.</li>
+</ul>
+<p>Flag any of these to Savva so he can replace them if he wants.</p>
+<p>Bug fixes to <em>links</em> inside posts are fine. The URL is not the copy. When a
+link’s destination no longer exists, say so rather than silently pointing it
+somewhere plausible.</p>
+<hr>
+<h2>3. Hard bans</h2>
+<p>These are not preferences. Do not reintroduce them.</p>
+<table>
+<thead>
+<tr>
+<th>Banned</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Grey, in any form</strong></td>
+<td>Hierarchy comes from size, weight, italic and rule. That is how it worked before tinted text existed. A grey is a hedge.</td>
+</tr>
+<tr>
+<td><strong>Cream, tan, beige</strong></td>
+<td>Ruined by generated design. The ground is white.</td>
+</tr>
+<tr>
+<td><strong>Em dashes</strong></td>
+<td>Anywhere in site chrome, titles, feed names, labels or new copy. Use a middot, a comma, or a full stop. Savva’s own prose is his; leave it.</td>
+</tr>
+<tr>
+<td><strong>All caps</strong></td>
+<td>No <code>text-transform: uppercase</code>. Not for nav, not for labels, not for dates.</td>
+</tr>
+<tr>
+<td><strong>Letter-spaced microlabels</strong></td>
+<td>The <code>.14em</code> uppercase mono label is the single clearest generated-design tell.</td>
+</tr>
+<tr>
+<td><strong>Rounded corners</strong></td>
+<td><code>border-radius: 0</code> is in the reset on <code>*, *::before, *::after</code>. No squircles, no pills, no soft cards.</td>
+</tr>
+<tr>
+<td><strong>Eyebrows</strong></td>
+<td>No kickers, no “PLATE 01”, no numbered section markers, no captions explaining what the next block is.</td>
+</tr>
+<tr>
+<td><strong>Monospace for headings</strong></td>
+<td>Considered and rejected. Period-accurate, but it does not cohere with the subject matter. Mono is for <code>&lt;code&gt;</code> only.</td>
+</tr>
+<tr>
+<td><strong>Third-party requests</strong></td>
+<td>No CDN, no webfont, no analytics, no embedded script. The site currently makes zero. Keep it there.</td>
+</tr>
+<tr>
+<td><strong>Webfonts</strong></td>
+<td>Charter comes off the reader’s own machine.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>4. Palette</h2>
+<p>Five values. That is the whole palette.</p>
+<pre><code class="language-css">--paper:   #FFFFFF   /* ground */
+--ink:     #000000   /* text, rules */
+--link:    #0000CC   /* the only clickable colour */
+--visited: #551A8B   /* restored deliberately; useful on an archive, costs nothing */
+--mark:    #CC0000   /* marks only */
+</code></pre>
+<p>Dark theme swaps these at token level in three places: bare <code>:root</code>,
+<code>@media (prefers-color-scheme: dark)</code> guarded as <code>:root:not([data-theme=&quot;light&quot;])</code>,
+and <code>:root[data-theme=&quot;dark&quot;]</code>. Never define a colour only inside a media block.</p>
+<p><strong>Red is not a link and never decorative.</strong> It marks one thing per view: the
+hovered row, the blockquote rail, the current nav item, an invalid field, the
+<code>404</code>. Its scarcity is what makes it read as an instrument marking.</p>
+<p>Black fields, the masthead and the footer, hardcode <code>#000</code> and <code>#FFF</code> because
+they are black in both themes.</p>
+<hr>
+<h2>5. Type</h2>
+<ul>
+<li><strong>Charter</strong> for headings and body, falling back through Bitstream Charter,
+Sitka Text, Cambria, Georgia, Times New Roman.</li>
+<li>One family throughout. Contrast comes from size, weight and italic.</li>
+<li>Mono (<code>--code</code>) for <code>&lt;code&gt;</code> and the keys panel only.</li>
+<li>Measure: 62ch for prose, 66ch when there is no margin column, 92ch frame.</li>
+</ul>
+<p><strong>Dates are UK format</strong>, produced by the <code>readableDate</code> filter as <code>d LLL yyyy</code>,
+“8 Mar 2026”. Never ISO, never US.</p>
+<p>British spelling throughout: colour, organisation, recognise.</p>
+<hr>
+<h2>6. Rules and weights</h2>
+<p>Four weights, each meaning something:</p>
+<table>
+<thead>
+<tr>
+<th>Weight</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>3px solid ink</code></td>
+<td>Major break. Under the masthead, above the first paragraph of a post. Two per page maximum.</td>
+</tr>
+<tr>
+<td><code>3px double ink</code></td>
+<td>Section boundary. End of article, footer edge.</td>
+</tr>
+<tr>
+<td><code>1px solid ink</code></td>
+<td>Separation. List rows, table rows, field borders.</td>
+</tr>
+<tr>
+<td><code>2px or 3px solid mark</code></td>
+<td>Attribution. Blockquote rail, current item. Nothing else.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>7. Motion</h2>
+<p>Motion is <strong>mechanism, not ambience</strong>. Nothing floats, glows, drifts or
+ambiently animates. Everything respects <code>prefers-reduced-motion</code>.</p>
+<p>What exists, all vanilla, all in <code>assets/js/site.js</code>:</p>
+<ul>
+<li><strong>Header painting effect.</strong> The picture resolves into its own colours as
+characters inside a disc that drags a viscous trail behind the pointer. Cells
+are filled with their own paint held back and the glyph drawn in that paint
+lifted, <strong>no white wash</strong>, because a white overlay reads as a filter laid on
+top rather than the picture resolving into itself. Contrast is adaptive: dark
+paint gets a lifted glyph, light paint a sunk one, so it works on any painting.
+On leaving the band it settles over ~1.5s rather than snapping off.</li>
+<li><strong>Click spark.</strong> Eight ink strokes, 380ms.</li>
+<li>Nothing else. Title scrambling on hover was tried and removed: it obscured the
+reader’s view.</li>
+</ul>
+<p>Everything is progressive enhancement. With the script blocked the page keeps
+its painting, both index views, the contact form and every link.</p>
+<hr>
+<h2>8. Page weight</h2>
+<p>The home page is <strong>83.7KB uncompressed</strong> and sits in the 512KB Club green tier
+(under 100KB) and well inside 1MB Club. <strong>Treat 100KB as a budget, not a record.</strong></p>
+<p>Note the clubs measure <em>one page and what it loads</em>, uncompressed, not the
+build. The 1.4MB build total is not a number any visitor experiences, and is not
+worth degrading full-text RSS to reduce.</p>
+<p>Rules for keeping it there:</p>
+<ul>
+<li><strong>Size every image to its slot.</strong> Prose column is 62ch, about 530 CSS px, so
+1060px covers a 2x display exactly. Images set to <code>width=&quot;300&quot;</code> in a post need
+600px. Anything larger is bytes nobody sees.</li>
+<li><strong>WebP, not JPEG.</strong> At matched resolution it is under half the weight with no
+visible difference. Both paintings are WebP q82.</li>
+<li>Post images get <code>loading=&quot;lazy&quot;</code> and <code>decoding=&quot;async&quot;</code> automatically via the
+<code>lazyImages</code> transform. The header painting is excluded because it is above
+the fold on every page.</li>
+<li>CSS and JS are minified in <code>eleventy.after</code>, not by a transform, because <code>assets/</code> is
+a passthrough copy and transforms never see it. <strong>Source files stay readable.</strong>
+The JS pass strips block comments and indentation only, then parses the result
+and throws if it broke.</li>
+</ul>
+<hr>
+<h2>9. How the pieces work</h2>
+<p><strong>Paintings</strong> are set in <code>_data/paintings.js</code> as <code>header</code> and <code>lost</code>, each with
+<code>src</code> and <code>credit</code>. The footer attribution is assembled from whatever
+<code>data-credit</code> attributes are on the page, so a swap is one file and nothing else
+needs editing. Header images must be cropped to roughly <strong>6.2:1</strong> and served from
+this domain, because the effect reads their pixels back off a canvas and a
+cross-origin image throws. The script catches that and leaves the painting alone,
+so the page still works. The not-found painting has neither constraint.</p>
+<p><strong>Navigation</strong> comes from <code>site.navLinks</code> in <code>_data/site.js</code>. Adding a link there
+puts it in the masthead automatically; the footer is a separate list in
+<code>_includes/partials/footer.njk</code>.</p>
+<p><strong>The index</strong> is two flowed columns (<code>columns: 2</code>, not a grid, because a grid aligns
+rows and leaves ragged gaps) with a toggle between most recent and by topic. Both
+views ship in the markup and JavaScript hides one, so with the script blocked the
+page shows both rather than neither.</p>
+<p><strong><code>.outset</code></strong> lets a figure hang out of the measure into the margin. <code>--out</code> is
+how far it wants to lean, <code>--out-max</code> how much room the layout has: 130px on
+<code>.post--plain</code>, 24px (the gutter only) on an article with a contents column, zero
+below 900px. Add the class to any figure; it leans as far as there is space and
+never slides under the contents list.</p>
+<p><strong><code>.post--plain</code></strong> is applied when an article has no <code>h2</code> headings and no tags,
+so it does not reserve an empty 22ch margin column.</p>
+<p><strong>Custom filters</strong> in <code>.eleventy.js</code>: <code>readableDate</code>, <code>isoDate</code>, <code>readingTime</code>,
+<code>byTag</code>, <code>limit</code>, <code>displayTags</code>, <code>without</code>, <code>byCount</code>, <code>addHeadingIds</code>,
+<code>headings</code>. The last two derive <code>h2</code> ids without pulling in markdown-it-anchor.</p>
+<p><strong>Removed pages:</strong> <code>/blog/</code> is a redirect stub to <code>/</code>; the home page carries
+every post. <code>/tags/</code> stays, because the by-topic view duplicates its columns, but it is
+the only page carrying per-topic RSS URLs and the OPML bundle.</p>
+<hr>
+<h2>10. Before you say it is done</h2>
+<ul>
+<li><strong>Run commands from the repo root.</strong> Shell cwd persists between calls. Editing
+<code>assets/css/style.css</code> from inside <code>public/</code> writes to the build output and
+silently loses the change.</li>
+<li><strong>Build and look at it in a browser.</strong> Not a diff, not a grep. Render the page
+and check it. Several bugs in this repo’s history were invisible in source and
+obvious on screen.</li>
+<li><strong>Check the whole set</strong>, not just the page you touched: home, a post, <code>/tags/</code>,
+a tag archive, <code>/about/</code>, <code>/contact/</code>, <code>/404.html</code>.</li>
+<li><strong>Check for broken internal links</strong> across the built output.</li>
+<li>Deploying is a push to <code>main</code>, which goes live immediately at <a href="http://pistolas.co.uk">pistolas.co.uk</a>.
+Confirm before merging unless explicitly told to ship.</li>
+<li>Report what actually happened. If something is untested, say so.</li>
+</ul>
